@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LoL Post-game</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body dir="rtl">
+    <header class="topbar">
+        <div class="container">
+            <div class="brand">
+                <div class="logo">LoL<span class="accent">Post</span></div>
+                <div class="tag">LOL Post-Game</div>
+            </div>
+
+            <div class="controls">
+                <input id="matchId" placeholder="ادخل Match ID (مثال: NA1_123...)" />
+                <select id="region" class="region-select">
+                    <option value="americas">americas</option>
+                    <option value="europe">europe</option>
+                    <option value="asia">asia</option>
+                </select>
+                <button id="fetchBtn" class="btn-primary">جلب المباراة</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container layout">
+        <aside class="players-pane">
+            <div class="pane-header">
+                <h3>اللاعبون</h3>
+                <small id="matchMeta" class="muted">أدخل Match ID ثم اضغط "جلب المباراة".</small>
+            </div>
+            <div id="playersList" class="players-list"></div>
+        </aside>
+
+        <section class="detail-pane">
+            <div id="hero" class="hero-card">
+                <div class="hero-left">
+                    <div class="champ-circle" id="champIcon">—</div>
+                </div>
+                <div class="hero-right">
+                    <h2 id="playerTitle">حدد لاعبًا لعرض الإحصائيات</h2>
+                    <div id="playerSub" class="muted">K / D / A • CS • Gold</div>
+                </div>
+            </div>
+
+            <div id="playerStats" class="stats-grid">
+                <!-- dynamic stats cards -->
+            </div>
+
+        </section>
+    </main>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

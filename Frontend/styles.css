@@ -1,0 +1,336 @@
+:root {
+    --bg: #0b0f14;
+    --card: #0f1720;
+    --muted: #9aa4b2;
+    --accent: #8b5cf6;
+    --accent2: #06b6d4;
+    --glass: rgba(255, 255, 255, 0.03);
+    --accent-grad: linear-gradient(90deg, var(--accent), var(--accent2));
+    --radius: 14px;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(600px 300px at 10% 20%, rgba(139, 92, 246, 0.08), transparent 10%),
+        radial-gradient(500px 400px at 90% 80%, rgba(6, 182, 212, 0.05), transparent 12%),
+        var(--bg);
+    color: #e6eef6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.3;
+}
+
+/* container */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* topbar */
+.topbar {
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.topbar .container {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column
+}
+
+.logo {
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    font-size: 20px;
+}
+
+.logo .accent {
+    background: var(--accent-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.tag {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px
+}
+
+/* controls */
+.dropdown {
+    background: #8b5cf6;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    align-items: center
+}
+
+.controls input,
+.controls select {
+    background: var(--glass);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: inherit;
+    min-width: 260px;
+    outline: none;
+}
+
+.controls select {
+    min-width: 120px
+}
+
+.region-select :hover {
+
+    background: var(--panel);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: var(--muted) !important;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* عند اختيار قيمة جديدة */
+.region-select.active {
+    background: linear-gradient(90deg, var(--accent), var(--accent2)) !important;
+    color: #fff;
+    border-color: transparent;
+}
+
+/* عند الضغط */
+.region-select:focus {
+
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.35) !important;
+}
+
+
+.btn-primary {
+    background: var(--accent);
+    background-image: linear-gradient(90deg, rgba(139, 92, 246, 0.95), rgba(6, 182, 212, 0.95));
+    border: none;
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(6, 182, 212, 0.06);
+}
+
+/* layout */
+.layout {
+    display: flex;
+    gap: 22px;
+    margin-top: 26px;
+    align-items: flex-start
+}
+
+.players-pane {
+    width: 320px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+    border-radius: var(--radius);
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    min-height: 520px;
+}
+
+.pane-header {
+    margin-bottom: 12px
+}
+
+.pane-header h3 {
+    margin: 0;
+    font-size: 16px
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 13px
+}
+
+/* players list */
+.players-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow: auto;
+    max-height: 420px;
+    padding-right: 6px
+}
+
+.player-card {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all .18s ease;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent);
+}
+
+.player-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6)
+}
+
+.player-card.selected {
+    outline: 3px solid rgba(139, 92, 246, 0.12);
+    background: linear-gradient(90deg, rgba(139, 92, 246, 0.06), rgba(6, 182, 212, 0.03))
+}
+
+.player-left {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700
+}
+
+.player-info {
+    flex: 1
+}
+
+.player-info .name {
+    font-weight: 700
+}
+
+.player-info .meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px
+}
+
+/* detail pane */
+.detail-pane {
+    flex: 1;
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px
+}
+
+.hero-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.champ-circle {
+    width: 86px;
+    height: 86px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.005));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--muted)
+}
+
+.hero-right h2 {
+    margin: 0;
+    font-size: 20px
+}
+
+.hero-right .muted {
+    margin-top: 6px
+}
+
+/* stats grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.stat-card {
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.stat-card .label {
+    font-size: 13px;
+    color: var(--muted)
+}
+
+.stat-card .value {
+    font-weight: 700;
+    font-size: 18px;
+    margin-top: 6px
+}
+
+/* raw area */
+.raw-area {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02);
+    font-size: 13px;
+    white-space: pre-wrap;
+    max-height: 160px;
+    overflow: auto
+}
+
+/* footer */
+.footer {
+    margin: 22px 0 64px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px
+}
+
+/* responsive */
+@media (max-width:900px) {
+    .layout {
+        flex-direction: column
+    }
+
+    .players-pane {
+        width: 100%;
+        min-height: 220px;
+        max-height: 360px
+    }
+
+    .detail-pane {
+        width: 100%
+    }
+
+    .controls input {
+        min-width: 160px
+    }
+}
